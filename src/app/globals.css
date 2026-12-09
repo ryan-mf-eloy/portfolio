@@ -481,6 +481,22 @@ h6,
   color: var(--oz-palette-ink);
 }
 
+.cv-pill__alt {
+  border: 1px solid var(--oz-border);
+  color: var(--oz-text-mute);
+  transition:
+    border-color var(--transition-base),
+    color var(--transition-base),
+    background var(--transition-base);
+}
+
+.cv-pill__alt:hover,
+.cv-pill__alt:focus-visible {
+  border-color: var(--oz-green);
+  color: var(--oz-green);
+  background: var(--oz-green-dim);
+}
+
 .featured-project-row {
   position: relative;
   display: grid;

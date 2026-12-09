@@ -18,6 +18,27 @@
   },
   "work": [
     {
+      "name": "Subway",
+      "position": "Senior Software Engineer",
+      "url": "https://www.subway.com",
+      "logo": "/companies/subway.jpg",
+      "headline": "40M profiles",
+      "description": "Serverless AWS middleware behind online ordering, loyalty, and partner integrations.",
+      "summary": "Via Insight Global",
+      "location": "Remote",
+      "startDate": "2026-10",
+      "impact": [
+        "Guest profile and loyalty services holding around 40M customer profiles across 30,000+ restaurants worldwide",
+        "Technical design for loyalty growth: store-level enrollment attribution, phone-only accounts, and SMS double opt-in"
+      ],
+      "highlights": [
+        "Backend engineer on Subway's digital middleware, the serverless AWS platform (API Gateway, Lambda, DynamoDB, SQS) behind online ordering, loyalty, and partner integrations for 30,000+ restaurants worldwide.",
+        "Works on the guest profile and loyalty services, which hold around 40M customer profiles, taking features from requirements refinement and OpenAPI contracts to delivery across APIs, data streams, and bulk-processing Lambdas.",
+        "Drives technical design for loyalty growth initiatives, including store-level enrollment attribution, phone-only loyalty accounts, and SMS double opt-in consent with Adobe Journey Optimizer. Defines data models, API contracts, and edge cases with product and architecture.",
+        "Supports release cycles and production stability in a distributed US and India team, covering release branches, production issue triage, and backlog refinement in Azure DevOps."
+      ]
+    },
+    {
       "name": "Luby Software",
       "position": "Senior Full-Stack Software Engineer",
       "url": "https://luby.co",
@@ -27,6 +48,7 @@
       "summary": "International fintech client",
       "location": "Remote",
       "startDate": "2025-07",
+      "endDate": "2026-08",
       "impact": [
         "2M+ API requests/month through a cross-border payment gateway with 13 direct acquirer integrations",
         "Recurring card approval rate raised from 16.4% to 34.7% by fixing retry and rebill logic"
