@@ -1,31 +1,31 @@
 import type { Metadata, Viewport } from "next";
-import { Host_Grotesk, IBM_Plex_Mono } from "next/font/google";
+import { IBM_Plex_Mono, Mona_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import resume from "@/data/resume-fallback.json";
+import { profile } from "@/data/profile";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const hostGrotesk = Host_Grotesk({
-  variable: "--font-host-grotesk",
+const monaSans = Mona_Sans({
+  variable: "--font-mona-sans",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  axes: ["wdth"],
   display: "swap",
-  preload: true,
 });
 
+// Only used to draw the glyph images.
 const ibmPlexMono = IBM_Plex_Mono({
   variable: "--font-ibm-plex-mono",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["600"],
   display: "swap",
   preload: false,
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ryaneloy.com";
 const SITE_NAME = "Ryan Eloy";
-const SITE_TITLE = `Ryan Eloy — ${resume.basics.label}`;
+const SITE_TITLE = `Ryan Eloy — ${profile.role}`;
 const SITE_DESCRIPTION =
-  `${resume.basics.label} in São Paulo building production systems across product, frontend, backend, infrastructure, payments, and AI.`;
+  `${profile.role} in São Paulo building production systems across product, frontend, backend, infrastructure, payments, and AI.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -95,9 +95,9 @@ const structuredData = {
   "@type": "Person",
   name: "Ryan Eloy",
   url: SITE_URL,
-  image: `${SITE_URL}/ryan-eloy-photo.png`,
-  jobTitle: resume.basics.label,
-  email: "mailto:developer@ryaneloy.dev",
+  image: `${SITE_URL}/ryan-eloy.jpg`,
+  jobTitle: profile.role,
+  email: `mailto:${profile.email}`,
   nationality: "Brazilian",
   sameAs: [
     "https://github.com/ryan-mf-eloy",
@@ -132,11 +132,9 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${hostGrotesk.variable} ${ibmPlexMono.variable}`}
+      className={`${monaSans.variable} ${ibmPlexMono.variable}`}
     >
       <head>
-        <link rel="preconnect" href="https://api.github.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://api.github.com" />
         <script
           // eslint-disable-next-line react/no-danger
           dangerouslySetInnerHTML={{ __html: themeBootstrapScript }}
