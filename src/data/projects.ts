@@ -32,7 +32,7 @@ export const projects: Project[] = [
     name: "Koda",
     summary:
       "is an open-source harness for multi-agent, multi-provider AI systems. Durable state, and every runtime action open to inspection.",
-    stack: ["TypeScript", "Self-hosted", "Apache 2.0"],
+    stack: ["Python", "TypeScript", "Self-hosted", "Apache 2.0"],
     logo: "/koda-mark.svg",
     image: {
       src: "/previews/koda.webp",
@@ -42,7 +42,7 @@ export const projects: Project[] = [
     color: "#f4bd72",
     links: [
       { label: "koda.ryaneloy.dev", href: "https://koda.ryaneloy.dev" },
-      { label: "GitHub", href: "https://github.com/ryan-mf-eloy/koda" },
+      { label: "GitHub", href: "https://github.com/openkodaai/koda" },
     ],
   },
   {
