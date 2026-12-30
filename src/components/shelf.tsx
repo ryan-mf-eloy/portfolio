@@ -29,6 +29,17 @@ const monthYear = new Intl.DateTimeFormat("en", {
   timeZone: "UTC",
 });
 
+/** Track sizes of the shelf: one open door, and maybe one ajar. */
+function doorSizes(active: number, ajar: number | null): string {
+  return PANEL_IDS.map((_, index) => {
+    if (index === active) {
+      const lent = ajar === null || ajar === active ? "" : " - var(--ajar)";
+      return `calc(var(--spine) + var(--open)${lent})`;
+    }
+    return index === ajar ? "calc(var(--spine) + var(--ajar))" : "calc(var(--spine) + 0px)";
+  }).join(" ");
+}
+
 function OutLink({ label, href }: { label: string; href: string }) {
   return (
     <a href={href} target="_blank" rel="noopener noreferrer">
@@ -44,6 +55,7 @@ function Panel({
   mark,
   open,
   onOpen,
+  onHover,
   color,
   children,
 }: {
@@ -52,6 +64,7 @@ function Panel({
   mark: ReactNode;
   open: boolean;
   onOpen: () => void;
+  onHover: (inside: boolean) => void;
   color?: string;
   children: ReactNode;
 }) {
@@ -61,6 +74,10 @@ function Panel({
       data-id={id}
       data-open={open}
       style={color ? ({ "--panel": color } as CSSProperties) : undefined}
+      // Covers the spine button and the crack that opens beside it.
+      onClick={open ? undefined : onOpen}
+      onPointerEnter={(event) => event.pointerType === "mouse" && onHover(true)}
+      onPointerLeave={() => onHover(false)}
     >
       <h2 className="spine-heading">
         <button
@@ -69,7 +86,6 @@ function Panel({
           id={`spine-${id}`}
           aria-expanded={open}
           aria-controls={`panel-${id}`}
-          onClick={onOpen}
         >
           <span className="spine-mark">{mark}</span>
           <span className="spine-name">{name}</span>
@@ -102,7 +118,6 @@ function ProjectPanel({ project, open, first }: { project: Project; open: boolea
           src={project.image.src}
           phoneSrc={project.image.phoneSrc}
           alt={project.image.alt}
-          position={project.image.position}
           sizes="(min-width: 640px) 1100px, 780px"
           rest="image"
           active={open}
@@ -160,6 +175,7 @@ function MorePanel({ repos }: { repos: Repo[] }) {
 
 export function Shelf({ repos }: { repos: Repo[] }) {
   const [active, setActive] = useState(0);
+  const [ajar, setAjar] = useState<number | null>(null);
   const rootRef = useRef<HTMLElement>(null);
   const touchRef = useRef<{ x: number; y: number } | null>(null);
 
@@ -168,6 +184,9 @@ export function Shelf({ repos }: { repos: Repo[] }) {
     setActive(next);
     window.history.replaceState(null, "", `#${PANEL_IDS[next]}`);
   }, []);
+
+  const hover = (index: number, inside: boolean) =>
+    setAjar((current) => (inside ? index : current === index ? null : current));
 
   const activeRef = useRef(active);
   useEffect(() => {
@@ -259,7 +278,10 @@ export function Shelf({ repos }: { repos: Repo[] }) {
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
-      <div className="shelf-track" style={{ "--count": PANEL_IDS.length } as CSSProperties}>
+      <div
+        className="shelf-track"
+        style={{ "--count": PANEL_IDS.length, "--doors": doorSizes(active, ajar) } as CSSProperties}
+      >
         {projects.map((project, index) => (
           <Panel
             key={project.id}
@@ -269,6 +291,7 @@ export function Shelf({ repos }: { repos: Repo[] }) {
             mark={<Image src={project.logo} alt="" width={56} height={56} unoptimized />}
             open={active === index}
             onOpen={() => open(index)}
+            onHover={(inside) => hover(index, inside)}
           >
             <ProjectPanel project={project} open={active === index} first={index === 0} />
           </Panel>
@@ -279,6 +302,7 @@ export function Shelf({ repos }: { repos: Repo[] }) {
           mark={<GitHubIcon />}
           open={active === projects.length}
           onOpen={() => open(projects.length)}
+          onHover={(inside) => hover(projects.length, inside)}
         >
           <MorePanel repos={repos} />
         </Panel>

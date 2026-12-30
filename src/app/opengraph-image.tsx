@@ -46,10 +46,8 @@ export default async function OpenGraphImage() {
     read("src/assets/mona-sans-expanded-800.ttf"),
     read("src/assets/mona-sans-condensed-700.ttf"),
     read("src/assets/mona-sans-600.ttf"),
-    read(`public${first.image.src}`),
+    read("src/assets/share-art.jpg"),
   ]);
-
-  const artType = first.image.src.endsWith(".png") ? "image/png" : "image/jpeg";
 
   return new ImageResponse(
     (
@@ -66,16 +64,8 @@ export default async function OpenGraphImage() {
           </div>
         </div>
         <Spine name={first.name} color={first.color} ink={INK} open />
-        <div style={{ flex: 1, display: "flex", overflow: "hidden", position: "relative" }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            alt=""
-            src={`data:${artType};base64,${art.toString("base64")}`}
-            width={1120}
-            height={630}
-            style={{ position: "absolute", left: -390, top: 0 }}
-          />
-        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img alt="" src={`data:image/jpeg;base64,${art.toString("base64")}`} width={410} height={630} />
         {rest.map((project) => (
           <Spine key={project.id} name={project.name} color={project.color} ink={INK} open={false} />
         ))}

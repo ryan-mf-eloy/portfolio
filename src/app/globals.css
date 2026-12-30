@@ -251,13 +251,18 @@ a {
   --spine: clamp(60px, 5vw, 92px);
   --open: calc(100cqw - var(--count) * var(--spine));
   --ajar: 0px;
-  display: flex;
+  display: grid;
+  /* All the doors slide in one transition, so they always add up to the shelf. */
+  grid-template-columns: var(--doors);
   height: 100%;
+  transition: grid-template-columns var(--slide);
 }
 
 .panel {
   display: flex;
-  flex: none;
+  min-width: 0;
+  min-height: 0;
+  overflow: clip;
   background: var(--panel);
   color: var(--on-panel);
 }
@@ -323,13 +328,10 @@ a {
 }
 
 .panel-body {
-  width: 0;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
   overflow: clip;
-  transition: width var(--slide);
-}
-
-.panel[data-open="true"] .panel-body {
-  width: calc(var(--open) - var(--ajar));
 }
 
 .panel-inner {
@@ -341,12 +343,12 @@ a {
 
 /* A closed door opens a crack under the pointer. */
 @media (hover: hover) and (min-width: 640px) {
-  .shelf-track:has(.panel[data-open="false"] .spine:hover) {
-    --ajar: 26px;
+  .shelf-track {
+    --ajar: 44px;
   }
 
-  .panel[data-open="false"]:has(.spine:hover) .panel-body {
-    width: var(--ajar);
+  .panel[data-open="false"] {
+    cursor: pointer;
   }
 }
 
@@ -905,7 +907,9 @@ a {
   .shelf-track {
     --spine: 44px;
     --open: calc(100cqh - var(--count) * var(--spine));
-    flex-direction: column;
+    grid-template-rows: var(--doors);
+    grid-template-columns: minmax(0, 1fr);
+    transition-property: grid-template-rows;
   }
 
   .panel {
@@ -934,26 +938,19 @@ a {
     font-size: 24px;
   }
 
-  .panel-body {
-    width: auto;
-    height: 0;
-    transition: height var(--slide);
-  }
-
-  .panel[data-open="true"] .panel-body {
-    width: auto;
-    height: var(--open);
-  }
-
   .panel-inner {
     width: auto;
     height: var(--open);
   }
 
+  .panel-image img {
+    mask-image: linear-gradient(to top, transparent, #000 52px);
+  }
+
   .panel-caption {
     grid-template-columns: minmax(0, 1fr);
     gap: 4px;
-    padding: 12px 20px 8px;
+    padding: 6px 20px 8px;
   }
 
   .panel-summary {

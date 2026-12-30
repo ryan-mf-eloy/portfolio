@@ -6,13 +6,15 @@ export type Project = {
   summary: string;
   stack: string[];
   logo: string;
+  /**
+   * Transparent pictures: the door's colour is their background. They start at
+   * the left edge, and the next door covers what doesn't fit on the right.
+   */
   image: {
     src: string;
+    /** A wide version for phones. Its bottom fades into the text. */
+    phoneSrc: string;
     alt: string;
-    /** Which part survives when the panel crops the image. */
-    position: { x: number; y: number };
-    /** A wider version for phones, where the image is a low strip. */
-    phoneSrc?: string;
   };
   /** Panel colour, taken from the project's own identity. */
   color: string;
@@ -21,8 +23,8 @@ export type Project = {
 
 /**
  * The shelf, left to right. To add a project, add an entry here and drop its
- * logo and image in /public. The layout makes room for it. The first one also
- * appears in the link preview, so its image has to be a JPG or PNG.
+ * logo and images in /public. The layout makes room for it. If the first one
+ * changes, replace src/assets/share-art.jpg too: it is the link preview.
  */
 export const projects: Project[] = [
   {
@@ -33,9 +35,9 @@ export const projects: Project[] = [
     stack: ["TypeScript", "Self-hosted", "Apache 2.0"],
     logo: "/koda-mark.svg",
     image: {
-      src: "/previews/koda.jpg",
+      src: "/previews/koda.webp",
+      phoneSrc: "/previews/koda-phone.webp",
       alt: "Koda artwork: someone coding on a cliff above the clouds at sunset, next to a cabin and a few sheep",
-      position: { x: 0.52, y: 0.5 },
     },
     color: "#f4bd72",
     links: [
@@ -52,9 +54,8 @@ export const projects: Project[] = [
     logo: "/brisa-icon.png",
     image: {
       src: "/previews/brisa.webp",
-      phoneSrc: "/previews/brisa-wide.webp",
-      alt: "Brisa overview screen: free disk space and a gauge of curling lines for CPU, memory and disk",
-      position: { x: 1, y: 0.2 },
+      phoneSrc: "/previews/brisa-phone.webp",
+      alt: "Brisa window with free disk space and a gauge of curling lines for CPU, memory and disk, and its menu bar panel in front",
     },
     color: "#fa6195",
     links: [{ label: "GitHub", href: "https://github.com/ryan-mf-eloy/Brisa" }],
@@ -68,8 +69,8 @@ export const projects: Project[] = [
     logo: "/noble-icon.png",
     image: {
       src: "/previews/noble.webp",
+      phoneSrc: "/previews/noble-phone.webp",
       alt: "Three graded sports cards from the Noble app: Michael Jordan, Lamine Yamal and Max Verstappen",
-      position: { x: 0.64, y: 0.5 },
     },
     color: "#74ea6c",
     links: [{ label: "GitHub", href: "https://github.com/ryan-mf-eloy/Noble" }],
@@ -83,8 +84,8 @@ export const projects: Project[] = [
     logo: "/sidedoor-mark.svg",
     image: {
       src: "/previews/sidedoor.webp",
+      phoneSrc: "/previews/sidedoor-phone.webp",
       alt: "Sidedoor dashboard listing recent webhook and mock API requests with their status codes",
-      position: { x: 0, y: 0 },
     },
     color: "#f2ede3",
     links: [{ label: "GitHub", href: "https://github.com/ryan-mf-eloy/sidedoor" }],

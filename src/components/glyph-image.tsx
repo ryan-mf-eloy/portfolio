@@ -26,7 +26,7 @@ type Props = {
   className?: string;
 };
 
-const CENTER = { x: 0.5, y: 0.5 };
+const TOP_LEFT = { x: 0, y: 0 };
 const CELL = { width: 9, height: 14 };
 const TRAIL = { radius: 5, decay: 1.5 };
 
@@ -36,7 +36,7 @@ export function GlyphImage({
   alt,
   sizes,
   rest,
-  position = CENTER,
+  position = TOP_LEFT,
   cell = CELL,
   trail = TRAIL,
   active = true,
