@@ -31,18 +31,18 @@ export const projects: Project[] = [
     id: "koda",
     name: "Koda",
     summary:
-      "is an open-source harness for multi-agent, multi-provider AI systems. Durable state, and every runtime action open to inspection.",
-    stack: ["Python", "TypeScript", "Self-hosted", "Apache 2.0"],
-    logo: "/koda-mark.svg",
+      "is an open source desktop app where every AI agent has a name, a face, a job, and a cost you can see.",
+    stack: ["TypeScript", "Electron", "MIT", "Early preview"],
+    logo: "/koda-icon.png",
     image: {
       src: "/previews/koda.webp",
       phoneSrc: "/previews/koda-phone.webp",
-      alt: "Koda artwork: someone coding on a cliff above the clouds at sunset, next to a cabin and a few sheep",
+      alt: "Koda window with a team of AI agents, and the agents in front of it: furry characters with a crown, a beanie, glasses and headphones",
     },
-    color: "#f4bd72",
+    color: "#a99cf5",
     links: [
       { label: "koda.ryaneloy.dev", href: "https://koda.ryaneloy.dev" },
-      { label: "GitHub", href: "https://github.com/openkodaai/koda" },
+      { label: "GitHub", href: "https://github.com/ryan-mf-eloy/koda" },
     ],
   },
   {
@@ -76,18 +76,19 @@ export const projects: Project[] = [
     links: [{ label: "GitHub", href: "https://github.com/ryan-mf-eloy/Noble" }],
   },
   {
-    id: "sidedoor",
-    name: "Sidedoor",
+    id: "sidegate",
+    name: "Sidegate",
     summary:
-      "inspects webhooks, mocks APIs, and tests realtime protocols from your own machine.",
-    stack: ["JavaScript", "WebSocket", "Socket.IO", "GraphQL"],
-    logo: "/sidedoor-mark.svg",
+      "captures and replays webhooks, imitates APIs, and lets your AI agent test integrations, all on your own computer.",
+    stack: ["Node.js", "SQLite", "MCP", "MIT"],
+    logo: "/sidegate-mark.svg",
     image: {
-      src: "/previews/sidedoor.webp",
-      phoneSrc: "/previews/sidedoor-phone.webp",
-      alt: "Sidedoor dashboard listing recent webhook and mock API requests with their status codes",
+      src: "/previews/sidegate.webp",
+      phoneSrc: "/previews/sidegate-phone.webp",
+      alt: "Sidegate window with live Stripe webhooks and the body of one of them, and two phones with a mock server and the dashboard",
     },
     color: "#f2ede3",
+    // The repository still has the old name.
     links: [{ label: "GitHub", href: "https://github.com/ryan-mf-eloy/sidedoor" }],
   },
 ];

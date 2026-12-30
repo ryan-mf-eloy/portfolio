@@ -21,6 +21,7 @@ const MORE_ID = "more";
 const PANEL_IDS = [...projects.map((project) => project.id), MORE_ID];
 const WHEEL_STEP = 30;
 const WHEEL_PAUSE_MS = 140;
+const WHEEL_STEP_MS = 450;
 const SWIPE_PX = 48;
 
 const monthYear = new Intl.DateTimeFormat("en", {
@@ -225,9 +226,11 @@ export function Shelf({ repos }: { repos: Repo[] }) {
     };
 
     // There is nothing to scroll down to, so the wheel moves along the shelf:
-    // one panel per gesture, then it waits for the wheel to rest.
+    // one panel per gesture, then it waits for the wheel to rest and for most of
+    // the slide to pass, so a slow turn doesn't skip a project.
     let total = 0;
     let lastEvent = 0;
+    let lastStep = -WHEEL_STEP_MS;
     let spent = false;
     const onWheel = (event: WheelEvent) => {
       if (event.ctrlKey) return;
@@ -236,7 +239,10 @@ export function Shelf({ repos }: { repos: Repo[] }) {
       const list = (event.target as Element | null)?.closest?.(".repos");
       if (list && list.scrollHeight > list.clientHeight + 1) return;
 
-      if (event.timeStamp - lastEvent > WHEEL_PAUSE_MS) {
+      if (
+        event.timeStamp - lastEvent > WHEEL_PAUSE_MS &&
+        event.timeStamp - lastStep > WHEEL_STEP_MS
+      ) {
         total = 0;
         spent = false;
       }
@@ -245,6 +251,7 @@ export function Shelf({ repos }: { repos: Repo[] }) {
       total += Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
       if (Math.abs(total) < WHEEL_STEP) return;
       spent = true;
+      lastStep = event.timeStamp;
       step(total > 0 ? 1 : -1);
     };
 
