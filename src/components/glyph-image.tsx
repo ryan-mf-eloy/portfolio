@@ -1,6 +1,6 @@
 "use client";
 
-import Image, { getImageProps } from "next/image";
+import Image, { getImageProps, type StaticImageData } from "next/image";
 import {
   useEffect,
   useRef,
@@ -10,9 +10,9 @@ import {
 import { GlyphField, type GlyphRest } from "@/lib/glyph-field";
 
 type Props = {
-  src: string;
+  src: string | StaticImageData;
   /** Replaces `src` on phones. */
-  phoneSrc?: string;
+  phoneSrc?: string | StaticImageData;
   alt: string;
   sizes: string;
   /** What shows when nobody is touching it. */
