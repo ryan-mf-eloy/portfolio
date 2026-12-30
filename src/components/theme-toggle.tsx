@@ -61,11 +61,6 @@ export function ThemeToggle() {
   const nextTheme = theme === "dark" ? "light" : "dark";
 
   function handleToggle() {
-    document.documentElement.dataset.themeAnimating = "true";
-    window.setTimeout(() => {
-      delete document.documentElement.dataset.themeAnimating;
-    }, 420);
-
     applyTheme(nextTheme);
     setTheme(nextTheme);
   }
@@ -73,7 +68,7 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      className="theme-toggle pointer-events-auto"
+      className="theme-toggle"
       data-theme={theme}
       data-ready={isReady ? "true" : "false"}
       aria-label={`Switch to ${nextTheme} theme`}
