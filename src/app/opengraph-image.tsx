@@ -8,7 +8,7 @@ export const alt = `${profile.name}, ${profile.role.toLowerCase()} in ${profile.
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const SPINE = 78;
+const SPINE = 70;
 const INK = "#161616";
 const PAPER = "#f2f2f0";
 
@@ -26,7 +26,7 @@ function Spine({ name, color, ink, open }: { name: string; color: string; ink: s
           height: SPINE,
           display: "flex",
           alignItems: "center",
-          fontSize: 46,
+          fontSize: 42,
           fontFamily: open ? "Expanded" : "Condensed",
           letterSpacing: "-0.03em",
           transformOrigin: "left bottom",
@@ -73,7 +73,7 @@ export default async function OpenGraphImage() {
             src={`data:${artType};base64,${art.toString("base64")}`}
             width={1120}
             height={630}
-            style={{ position: "absolute", left: -380, top: 0 }}
+            style={{ position: "absolute", left: -390, top: 0 }}
           />
         </div>
         {rest.map((project) => (

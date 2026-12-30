@@ -244,11 +244,11 @@ a {
   min-width: 0;
   min-height: 0;
   overflow: clip;
-  container-type: size;
+  container: shelf / size;
 }
 
 .shelf-track {
-  --spine: clamp(64px, 5.8vw, 96px);
+  --spine: clamp(60px, 5vw, 92px);
   --open: calc(100cqw - var(--count) * var(--spine));
   --ajar: 0px;
   display: flex;
@@ -426,6 +426,26 @@ a {
 
 .panel-links a:hover svg {
   transform: translate(2px, -2px);
+}
+
+/* Narrow doors: links go under the text instead of beside it. */
+@container shelf (max-width: 960px) {
+  .panel-caption {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .panel-links {
+    grid-column: 1;
+    grid-row: auto;
+    display: flex;
+    gap: 22px;
+  }
+
+  .panel-links a,
+  .panel-links a:last-child {
+    padding: 2px 0 0;
+  }
 }
 
 /* ---------- More ---------- */
@@ -812,8 +832,8 @@ a {
   .identity {
     --pad: 20px;
     grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-    padding-block: 16px 4px;
+    gap: 8px;
+    padding-block: 14px 2px;
   }
 
   .identity-photo {
@@ -883,7 +903,7 @@ a {
   }
 
   .shelf-track {
-    --spine: 46px;
+    --spine: 44px;
     --open: calc(100cqh - var(--count) * var(--spine));
     flex-direction: column;
   }
@@ -967,7 +987,10 @@ a {
   }
 
   .repo-name {
+    overflow: hidden;
     font-size: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .repo-description {
@@ -979,7 +1002,8 @@ a {
 
 @media (max-width: 639px) and (max-height: 780px) {
   .repo-description,
-  .identity-detail {
+  .identity-detail,
+  .identity-stack {
     display: none;
   }
 }

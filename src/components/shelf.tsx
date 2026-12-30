@@ -100,6 +100,7 @@ function ProjectPanel({ project, open, first }: { project: Project; open: boolea
       >
         <GlyphImage
           src={project.image.src}
+          phoneSrc={project.image.phoneSrc}
           alt={project.image.alt}
           position={project.image.position}
           sizes="(min-width: 640px) 1100px, 780px"

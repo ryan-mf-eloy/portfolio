@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import {
   useEffect,
   useRef,
@@ -11,6 +11,8 @@ import { GlyphField, type GlyphRest } from "@/lib/glyph-field";
 
 type Props = {
   src: string;
+  /** Replaces `src` on phones. */
+  phoneSrc?: string;
   alt: string;
   sizes: string;
   /** What shows when nobody is touching it. */
@@ -30,6 +32,7 @@ const TRAIL = { radius: 5, decay: 1.5 };
 
 export function GlyphImage({
   src,
+  phoneSrc,
   alt,
   sizes,
   rest,
@@ -90,6 +93,7 @@ export function GlyphImage({
         attributeFilter: ["data-theme"],
       });
       scheme.addEventListener("change", refresh);
+      image.addEventListener("load", refresh);
     };
     void start();
 
@@ -99,6 +103,7 @@ export function GlyphImage({
       resize.disconnect();
       theme.disconnect();
       scheme.removeEventListener("change", refresh);
+      image.removeEventListener("load", refresh);
       field?.destroy();
     };
   }, [src, rest, x, y, width, height, radius, decay]);
@@ -117,17 +122,26 @@ export function GlyphImage({
       onPointerMove={track}
       onPointerLeave={() => fieldRef.current?.leave()}
     >
-      <Image
-        ref={imageRef}
-        src={src}
-        alt={alt}
-        fill
-        sizes={sizes}
-        preload={preload}
-        loading={preload ? undefined : "eager"}
-        draggable={false}
-        style={{ objectPosition: `${x * 100}% ${y * 100}%` } as CSSProperties}
-      />
+      <picture>
+        {phoneSrc && (
+          <source
+            media="(max-width: 639px)"
+            srcSet={getImageProps({ src: phoneSrc, alt: "", fill: true, sizes }).props.srcSet}
+            sizes={sizes}
+          />
+        )}
+        <Image
+          ref={imageRef}
+          src={src}
+          alt={alt}
+          fill
+          sizes={sizes}
+          preload={preload}
+          loading={preload ? undefined : "eager"}
+          draggable={false}
+          style={{ objectPosition: `${x * 100}% ${y * 100}%` } as CSSProperties}
+        />
+      </picture>
       <canvas ref={canvasRef} aria-hidden />
     </span>
   );

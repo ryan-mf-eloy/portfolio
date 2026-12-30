@@ -11,6 +11,8 @@ export type Project = {
     alt: string;
     /** Which part survives when the panel crops the image. */
     position: { x: number; y: number };
+    /** A wider version for phones, where the image is a low strip. */
+    phoneSrc?: string;
   };
   /** Panel colour, taken from the project's own identity. */
   color: string;
@@ -42,6 +44,22 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "brisa",
+    name: "Brisa",
+    summary:
+      "is a native macOS app that shows how your Mac is doing, finds what takes up space, and helps you clean up calmly.",
+    stack: ["Swift 6", "SwiftUI", "AppKit", "MIT"],
+    logo: "/brisa-icon.png",
+    image: {
+      src: "/previews/brisa.webp",
+      phoneSrc: "/previews/brisa-wide.webp",
+      alt: "Brisa overview screen: free disk space and a gauge of curling lines for CPU, memory and disk",
+      position: { x: 1, y: 0.2 },
+    },
+    color: "#fa6195",
+    links: [{ label: "GitHub", href: "https://github.com/ryan-mf-eloy/Brisa" }],
+  },
+  {
     id: "noble",
     name: "Noble",
     summary:
@@ -51,7 +69,7 @@ export const projects: Project[] = [
     image: {
       src: "/previews/noble.webp",
       alt: "Three graded sports cards from the Noble app: Michael Jordan, Lamine Yamal and Max Verstappen",
-      position: { x: 0.5, y: 0.5 },
+      position: { x: 0.64, y: 0.5 },
     },
     color: "#74ea6c",
     links: [{ label: "GitHub", href: "https://github.com/ryan-mf-eloy/Noble" }],

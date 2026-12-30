@@ -5,7 +5,7 @@ export const profile = {
   email: "developer@ryaneloy.dev",
   bio: {
     lead: "I own the messy middle between product, engineering, and infrastructure.",
-    // Left out on short phone screens.
+    // The rest is left out on short phone screens.
     detail:
       "For seven years I’ve turned rough ideas into production systems: payments, loyalty, ticketing, and AI-powered support at scale.",
     stack: "Mostly TypeScript, Node.js, React, and AWS.",

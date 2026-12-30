@@ -3,7 +3,7 @@ import { projects } from "@/data/projects";
 
 const GITHUB_URL = profile.links.github;
 const GH_USER = GITHUB_URL.slice(GITHUB_URL.lastIndexOf("/") + 1);
-const LIMIT = 4;
+const LIMIT = 3;
 
 export type Repo = {
   name: string;
@@ -26,14 +26,6 @@ type RawRepo = {
 /** Real repositories, shown when GitHub is unreachable or rate limited. */
 const FALLBACK: Repo[] = [
   {
-    name: "Brisa",
-    description:
-      "A macOS desktop app for general cleanup and system monitoring, inspired by CleanMyMac.",
-    language: "Swift",
-    url: `${GITHUB_URL}/Brisa`,
-    updatedAt: "2026-12-29T01:20:03Z",
-  },
-  {
     name: "Harness",
     description:
       "Local, provider-agnostic control plane for daily development work: shared engineering conventions, memory, search, and specialist agents for Claude Code, Cursor, and Codex CLI.",
@@ -47,6 +39,13 @@ const FALLBACK: Repo[] = [
     language: "Swift",
     url: `${GITHUB_URL}/Notchly`,
     updatedAt: "2026-06-08T01:35:50Z",
+  },
+  {
+    name: "studypath",
+    description: "Desktop companion app for a 15-month technical study roadmap.",
+    language: "TypeScript",
+    url: `${GITHUB_URL}/studypath`,
+    updatedAt: "2026-04-21T15:07:54Z",
   },
 ];
 

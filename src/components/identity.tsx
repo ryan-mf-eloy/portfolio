@@ -55,7 +55,7 @@ export function Identity() {
 
       <p className="identity-bio">
         {bio.lead} <span className="identity-detail">{bio.detail} </span>
-        {bio.stack}
+        <span className="identity-stack">{bio.stack}</span>
       </p>
 
       <div className="contact">

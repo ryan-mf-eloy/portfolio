@@ -28,7 +28,8 @@ const nextConfig: NextConfig = {
 
   images: {
     formats: ["image/avif", "image/webp"],
-    minimumCacheTTL: 60 * 60 * 24 * 365,
+    // One day: a replaced image keeps its URL, so a long cache would hide it.
+    minimumCacheTTL: 60 * 60 * 24,
     dangerouslyAllowSVG: false,
     remotePatterns: [],
     localPatterns: [{ pathname: "/**" }],
