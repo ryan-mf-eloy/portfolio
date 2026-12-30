@@ -2,7 +2,7 @@
   <clipPath id="a"><rect width="32" height="32" rx="7"/></clipPath>
   <g clip-path="url(#a)">
     <path fill="#161616" d="M0 0h32v32H0z"/>
-    <path fill="#f4bd72" d="M12 0h5v32h-5z"/>
+    <path fill="#a99cf5" d="M12 0h5v32h-5z"/>
     <path fill="#fa6195" d="M17 0h5v32h-5z"/>
     <path fill="#74ea6c" d="M22 0h5v32h-5z"/>
     <path fill="#f2ede3" d="M27 0h5v32h-5z"/>

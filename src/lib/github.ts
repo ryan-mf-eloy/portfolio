@@ -49,8 +49,17 @@ const FALLBACK: Repo[] = [
   },
 ];
 
-/** Already on the shelf, or this very site. */
-const hidden = new Set([...projects.map((project) => project.id), "portfolio"]);
+/**
+ * Already on the shelf, or this very site. A repository can have another name
+ * than its project, so the links count too.
+ */
+const hidden = new Set([
+  "portfolio",
+  ...projects.flatMap((project) => [
+    project.id,
+    ...project.links.map((link) => link.href.split("/").at(-1)?.toLowerCase() ?? ""),
+  ]),
+]);
 
 export async function getRecentRepos(): Promise<Repo[]> {
   try {
