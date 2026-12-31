@@ -15,20 +15,4 @@ export const profile = {
     linkedin: "https://linkedin.com/in/ryan-eloy-5906b91a5",
     whatsapp: "https://wa.me/5511973041534",
   },
-  cv: [
-    {
-      lang: "en",
-      label: "English",
-      short: "CV EN",
-      href: "/ryan-eloy-cv.pdf",
-      title: "Download CV in English (PDF)",
-    },
-    {
-      lang: "pt-BR",
-      label: "Português",
-      short: "CV PT",
-      href: "/ryan-eloy-curriculo.pdf",
-      title: "Baixar currículo em português (PDF)",
-    },
-  ],
 } as const;
