@@ -158,18 +158,6 @@ a {
   font-weight: 600;
 }
 
-.contact-cv {
-  gap: 20px;
-}
-
-.contact-cv > .contact-text {
-  margin-right: auto;
-}
-
-.contact-cv a {
-  font-weight: 700;
-}
-
 .contact-icon {
   display: none;
 }
@@ -934,14 +922,9 @@ a {
     margin-inline: -11px;
   }
 
-  .contact-row,
-  .contact-cv {
+  .contact-row {
     gap: 0;
     border: 0;
-  }
-
-  .contact-cv {
-    margin-left: auto;
   }
 
   .contact-text,

@@ -24,7 +24,7 @@ function ContactLabel({ icon, children }: { icon: ReactNode; children: string })
 }
 
 export function Identity() {
-  const { name, role, city, email, bio, cv } = profile;
+  const { name, role, city, email, bio } = profile;
 
   return (
     <header className="identity">
@@ -72,21 +72,6 @@ export function Identity() {
             </a>
           ))}
         </nav>
-        <div className="contact-row contact-cv">
-          <span className="contact-text">Download CV</span>
-          {cv.map((file) => (
-            <a
-              key={file.lang}
-              href={file.href}
-              download
-              hrefLang={file.lang}
-              lang={file.lang}
-              aria-label={file.title}
-            >
-              <ContactLabel icon={file.short}>{file.label}</ContactLabel>
-            </a>
-          ))}
-        </div>
       </div>
     </header>
   );

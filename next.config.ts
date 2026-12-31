@@ -50,10 +50,6 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/:all*(pdf)",
-        headers: [{ key: "Cache-Control", value: "public, max-age=0, must-revalidate" }],
-      },
-      {
         source: "/(.*)",
         headers: [
           { key: "Content-Security-Policy", value: contentSecurityPolicy },
