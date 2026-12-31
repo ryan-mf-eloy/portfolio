@@ -12,6 +12,7 @@ import {
   type TouchEvent,
 } from "react";
 import { GitHubIcon } from "@/components/brand-icons";
+import { Film } from "@/components/film";
 import { GlyphImage } from "@/components/glyph-image";
 import { profile } from "@/data/profile";
 import { projects, type Project } from "@/data/projects";
@@ -108,23 +109,27 @@ function Panel({
 function ProjectPanel({ project, open, first }: { project: Project; open: boolean; first: boolean }) {
   return (
     <>
-      <a
-        className="panel-image"
-        href={project.links[0].href}
-        target="_blank"
-        rel="noopener noreferrer"
-        tabIndex={-1}
-      >
-        <GlyphImage
-          src={project.image.src}
-          phoneSrc={project.image.phoneSrc}
-          alt={project.image.alt}
-          sizes="(min-width: 640px) 1100px, 780px"
-          rest="image"
-          active={open}
-          preload={first}
-        />
-      </a>
+      {"film" in project.media ? (
+        <Film film={project.media.film} href={project.links[0].href} active={open} />
+      ) : (
+        <a
+          className="panel-image"
+          href={project.links[0].href}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabIndex={-1}
+        >
+          <GlyphImage
+            src={project.media.image.src}
+            phoneSrc={project.media.image.phoneSrc}
+            alt={project.media.image.alt}
+            sizes="(min-width: 640px) 1100px, 780px"
+            rest="image"
+            active={open}
+            preload={first}
+          />
+        </a>
+      )}
       <div className="panel-caption">
         <p className="panel-summary">
           <strong>{project.name}</strong> {project.summary}
