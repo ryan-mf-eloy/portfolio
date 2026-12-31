@@ -6,7 +6,7 @@ Built with Next.js 16, React 19, and Tailwind CSS v4.
 
 ## Editing the content
 
-- **Projects**: `src/data/projects.ts`. Each entry is a door on the shelf, with its own logo, image, text, links, and colour. Add one and the layout makes room for it. Logos and images live in `src/assets/projects`. Images are transparent, one tall and one wide for phones, so the door's colour is their background.
+- **Projects**: `src/data/projects.ts`. Each entry is a door on the shelf, with its own logo, image, text, links, and colour. Add one and the layout makes room for it. Logos and images live in `src/assets/projects`. Images are transparent, one tall and one wide for phones, so the door's colour is their background. A project can have a silent film instead (`media.film`): the MP4 goes in `public/previews` and its poster next to the images.
 - **Bio, contact, CV**: `src/data/profile.ts`. The PDFs live in `public/`.
 - **More**: the last door lists recent public repositories from GitHub, refreshed every hour. If GitHub doesn't answer, it shows the list saved in `src/lib/github.ts`.
 

@@ -9,7 +9,7 @@ const contentSecurityPolicy = [
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
   "connect-src 'self' https://va.vercel-scripts.com https://vitals.vercel-insights.com",
-  "media-src 'none'",
+  "media-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -41,7 +41,7 @@ const nextConfig: NextConfig = {
       {
         // These names carry no content hash, so a new version must be able to
         // replace the old one in a returning visitor's browser.
-        source: "/:all*(svg|jpg|jpeg|png|webp|avif|ico)",
+        source: "/:all*(svg|jpg|jpeg|png|webp|avif|ico|mp4)",
         headers: [
           {
             key: "Cache-Control",

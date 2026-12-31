@@ -362,6 +362,69 @@ a {
   --glyph-ground: var(--panel);
 }
 
+/* Hangs from the top of the door, like the notch it is about. */
+.film {
+  --ear: clamp(9px, 0.9vw, 16px);
+  --gutter: clamp(20px, 2.2vw, 36px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 0;
+  overflow: clip;
+  container-type: size;
+}
+
+.film-frame {
+  --width: min(100cqw - var(--ear) - var(--gutter), (100cqh - 60px) * 4 / 3);
+  position: relative;
+  flex: none;
+  width: var(--width);
+  margin-left: var(--ear);
+  background: #000;
+  border-radius: 0 0 calc(var(--ear) * 1.8) calc(var(--ear) * 1.8);
+  box-shadow: 13px 9px 24px rgb(74 42 0 / 0.34);
+}
+
+.film-frame::before,
+.film-frame::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: var(--ear);
+  height: var(--ear);
+}
+
+.film-frame::before {
+  right: 100%;
+  background: radial-gradient(circle at 0 100%, transparent calc(var(--ear) - 0.5px), #000 var(--ear));
+}
+
+.film-frame::after {
+  left: 100%;
+  background: radial-gradient(circle at 100% 100%, transparent calc(var(--ear) - 0.5px), #000 var(--ear));
+}
+
+.film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Doors are tall: the sides of the film give way, its text doesn't. */
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.film-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 10px 0 0 calc(var(--ear) - 13px);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
 .panel-caption {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -944,7 +1007,40 @@ a {
   }
 
   .panel-image img {
-    mask-image: linear-gradient(to top, transparent, #000 52px);
+    mask-image: linear-gradient(to top, transparent, #000 min(52px, 35%));
+  }
+
+  .film {
+    --gutter: 20px;
+    mask-image: linear-gradient(to top, transparent, #000 min(28px, 25%));
+  }
+
+  .film video {
+    aspect-ratio: 16 / 9;
+  }
+
+  /* As wide as the door: a short one cuts its bottom, not its size. */
+  .film-frame {
+    --width: calc(100cqw - 2 * var(--gutter));
+    margin-left: var(--gutter);
+  }
+
+  .film-toggle {
+    position: absolute;
+    right: 24px;
+    bottom: 14px;
+    isolation: isolate;
+    margin: 0;
+    color: #fff;
+  }
+
+  .film-toggle::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    z-index: -1;
+    border-radius: inherit;
+    background: rgb(0 0 0 / 0.72);
   }
 
   .panel-caption {

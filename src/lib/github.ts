@@ -34,13 +34,6 @@ const FALLBACK: Repo[] = [
     updatedAt: "2026-10-05T20:38:58Z",
   },
   {
-    name: "Notchly",
-    description: "Native macOS meeting assistant that lives near the MacBook notch.",
-    language: "Swift",
-    url: `${GITHUB_URL}/Notchly`,
-    updatedAt: "2026-06-08T01:35:50Z",
-  },
-  {
     name: "studypath",
     description: "Desktop companion app for a 15-month technical study roadmap.",
     language: "TypeScript",

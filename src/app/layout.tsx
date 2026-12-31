@@ -48,6 +48,7 @@ export const metadata: Metadata = {
     "brisa",
     "noble",
     "sidegate",
+    "nocthly",
     "brazilian developer",
     "são paulo",
   ],

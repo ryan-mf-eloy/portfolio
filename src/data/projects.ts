@@ -8,9 +8,26 @@ import kodaPhone from "@/assets/projects/koda-phone.webp";
 import noble from "@/assets/projects/noble.webp";
 import nobleLogo from "@/assets/projects/noble-logo.png";
 import noblePhone from "@/assets/projects/noble-phone.webp";
+import nocthlyFilm from "@/assets/projects/nocthly-film.webp";
+import nocthlyLogo from "@/assets/projects/nocthly-logo.svg";
 import sidegate from "@/assets/projects/sidegate.webp";
 import sidegateLogo from "@/assets/projects/sidegate-logo.svg";
 import sidegatePhone from "@/assets/projects/sidegate-phone.webp";
+
+export type ProjectImage = {
+  src: StaticImageData;
+  /** A wide version for phones. Its bottom fades into the text. */
+  phoneSrc: StaticImageData;
+  alt: string;
+};
+
+export type ProjectFilm = {
+  /** A silent MP4 in public/previews. */
+  src: string;
+  /** Shows until the film plays. Same proportions as the film. */
+  poster: StaticImageData;
+  alt: string;
+};
 
 export type Project = {
   /** Used in the URL hash (ryaneloy.dev/#koda). */
@@ -23,13 +40,9 @@ export type Project = {
   /**
    * Transparent pictures: the door's colour is their background. They start at
    * the left edge, and the next door covers what doesn't fit on the right.
+   * A film hangs from the top of the door instead.
    */
-  image: {
-    src: StaticImageData;
-    /** A wide version for phones. Its bottom fades into the text. */
-    phoneSrc: StaticImageData;
-    alt: string;
-  };
+  media: { image: ProjectImage } | { film: ProjectFilm };
   /** Panel colour, taken from the project's own identity. */
   color: string;
   links: { label: string; href: string }[];
@@ -50,10 +63,12 @@ export const projects: Project[] = [
       "is an open source desktop app where every AI agent has a name, a face, a job, and a cost you can see.",
     stack: ["TypeScript", "Electron", "MIT", "Early preview"],
     logo: kodaLogo,
-    image: {
-      src: koda,
-      phoneSrc: kodaPhone,
-      alt: "Koda window with a team of AI agents, and the agents in front of it: furry characters with a crown, a beanie, glasses and headphones",
+    media: {
+      image: {
+        src: koda,
+        phoneSrc: kodaPhone,
+        alt: "Koda window with a team of AI agents, and the agents in front of it: furry characters with a crown, a beanie, glasses and headphones",
+      },
     },
     color: "#a99cf5",
     links: [
@@ -68,10 +83,12 @@ export const projects: Project[] = [
       "is a native macOS app that shows how your Mac is doing, finds what takes up space, and helps you clean up calmly.",
     stack: ["Swift 6", "SwiftUI", "AppKit", "MIT"],
     logo: brisaLogo,
-    image: {
-      src: brisa,
-      phoneSrc: brisaPhone,
-      alt: "Brisa window with free disk space and a gauge of curling lines for CPU, memory and disk, and its menu bar panel in front",
+    media: {
+      image: {
+        src: brisa,
+        phoneSrc: brisaPhone,
+        alt: "Brisa window with free disk space and a gauge of curling lines for CPU, memory and disk, and its menu bar panel in front",
+      },
     },
     color: "#fa6195",
     links: [{ label: "GitHub", href: "https://github.com/ryan-mf-eloy/Brisa" }],
@@ -83,10 +100,12 @@ export const projects: Project[] = [
       "is an offline iOS app that scans sports cards, turns them into 3D, and posts them.",
     stack: ["Swift", "SwiftUI", "Works offline"],
     logo: nobleLogo,
-    image: {
-      src: noble,
-      phoneSrc: noblePhone,
-      alt: "Three graded sports cards from the Noble app: Michael Jordan, Lamine Yamal and Max Verstappen",
+    media: {
+      image: {
+        src: noble,
+        phoneSrc: noblePhone,
+        alt: "Three graded sports cards from the Noble app: Michael Jordan, Lamine Yamal and Max Verstappen",
+      },
     },
     color: "#74ea6c",
     links: [{ label: "GitHub", href: "https://github.com/ryan-mf-eloy/Noble" }],
@@ -98,13 +117,31 @@ export const projects: Project[] = [
       "captures and replays webhooks, imitates APIs, and lets your AI agent test integrations, all on your own computer.",
     stack: ["Node.js", "SQLite", "MCP", "MIT"],
     logo: sidegateLogo,
-    image: {
-      src: sidegate,
-      phoneSrc: sidegatePhone,
-      alt: "Sidegate window with live Stripe webhooks and the body of one of them, and two phones with a mock server and the dashboard",
+    media: {
+      image: {
+        src: sidegate,
+        phoneSrc: sidegatePhone,
+        alt: "Sidegate window with live Stripe webhooks and the body of one of them, and two phones with a mock server and the dashboard",
+      },
     },
     color: "#f2ede3",
-    // The repository still has the old name.
-    links: [{ label: "GitHub", href: "https://github.com/ryan-mf-eloy/sidedoor" }],
+    links: [{ label: "GitHub", href: "https://github.com/ryan-mf-eloy/sidegate" }],
+  },
+  {
+    id: "nocthly",
+    name: "Nocthly",
+    summary:
+      "is an AI copilot that lives in your Mac’s notch. It knows your notes, follows your meetings, and asks before it acts.",
+    stack: ["Swift 6", "macOS 26", "MIT", "Early version"],
+    logo: nocthlyLogo,
+    media: {
+      film: {
+        src: "/previews/nocthly.mp4",
+        poster: nocthlyFilm,
+        alt: "Short film of Nocthly: the notch opens its eyes, becomes a panel, answers questions, follows a meeting and shows the day",
+      },
+    },
+    color: "#ffc145",
+    links: [{ label: "GitHub", href: "https://github.com/ryan-mf-eloy/nocthly" }],
   },
 ];
